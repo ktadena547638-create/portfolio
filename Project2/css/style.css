@@ -1,0 +1,581 @@
+/**
+ * ============================================================
+ * MINI STORE CHECKOUT - STYLESHEET
+ * ============================================================
+ * 
+ * Architecture Philosophy:
+ * This stylesheet follows a "progressive enhancement" approach.
+ * Bootstrap 5 handles the heavy lifting (grid, components, utilities),
+ * while this file provides:
+ *   1. Custom visual enhancements
+ *   2. Product card interactions
+ *   3. Cart item styling
+ *   4. Print media queries for professional receipts
+ * 
+ * Organization:
+ *   - CSS Custom Properties (variables)
+ *   - Base/Reset styles
+ *   - Product grid styles
+ *   - Cart styles
+ *   - Form enhancements
+ *   - Receipt/Modal styles
+ *   - Animations
+ *   - Print Media Queries
+ */
+
+/* 
+ * ============================================================
+ * CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+ * ============================================================
+ * Why use CSS variables?
+ * 1. Single source of truth for colors/spacing
+ * 2. Easy theme modifications
+ * 3. Runtime changes possible via JavaScript
+ * 4. Reduces magic numbers throughout the codebase
+ */
+:root {
+    /* Brand Colors */
+    --color-primary: #0d6efd;
+    --color-success: #198754;
+    --color-warning: #ffc107;
+    --color-danger: #dc3545;
+    --color-info: #0dcaf0;
+    
+    /* Neutral Colors */
+    --color-light: #f8f9fa;
+    --color-dark: #212529;
+    --color-muted: #6c757d;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease-in-out;
+    --transition-normal: 0.3s ease-in-out;
+    
+    /* Border Radius */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 1rem;
+}
+
+/* 
+ * ============================================================
+ * BASE STYLES
+ * ============================================================
+ * Minimal base styles that complement Bootstrap.
+ * We avoid overriding Bootstrap's defaults unless necessary.
+ */
+body {
+    background-color: #f0f2f5;
+    min-height: 100vh;
+}
+
+/* Smooth scroll behavior for better UX */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 
+ * ============================================================
+ * PRODUCT GRID STYLES
+ * ============================================================
+ * Each product is displayed as a card with:
+ * - Product image/icon
+ * - Name and category
+ * - Price
+ * - Add to Cart button
+ * 
+ * Hover effects provide visual feedback for interactivity.
+ */
+.product-card {
+    /* 
+     * Using CSS transitions for smooth hover effects.
+     * Transform and box-shadow changes create a "lift" effect
+     * that signals the element is interactive.
+     */
+    transition: transform var(--transition-fast), 
+                box-shadow var(--transition-fast);
+    cursor: pointer;
+    height: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.product-card:hover {
+    /* 
+     * The subtle upward movement (-5px) combined with
+     * increased shadow creates depth perception.
+     * This is a common UX pattern for clickable cards.
+     */
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.product-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card .card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+}
+
+.product-card .product-category {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.product-card .product-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: var(--spacing-sm) 0;
+}
+
+.product-card .btn-add-cart {
+    margin-top: auto;
+}
+
+/* Product Icon Placeholder */
+.product-icon {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    opacity: 0.7;
+}
+
+/* 
+ * ============================================================
+ * CART STYLES
+ * ============================================================
+ * Cart items are displayed in a list format with:
+ * - Item name and price
+ * - Quantity controls (+/- buttons)
+ * - Remove button
+ * - Line total
+ * 
+ * The design prioritizes scannability and quick actions.
+ */
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    gap: var(--spacing-sm);
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0; /* Prevents flex item from overflowing */
+}
+
+.cart-item-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    /* 
+     * Text truncation for long product names.
+     * Prevents layout breaking while maintaining readability.
+     */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cart-item-price {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.cart-item-total {
+    font-weight: 600;
+    color: var(--color-primary);
+    min-width: 70px;
+    text-align: right;
+}
+
+/* Quantity Controls */
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.qty-controls .btn {
+    padding: 0.15rem 0.4rem;
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.qty-controls .qty-value {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Remove Button */
+.btn-remove {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    transition: opacity var(--transition-fast);
+}
+
+.btn-remove:hover {
+    opacity: 1;
+}
+
+/* 
+ * ============================================================
+ * PROMO MESSAGES
+ * ============================================================
+ * Dynamic messages that inform users about:
+ * - How much more to spend for free shipping
+ * - How much more to spend for discount
+ * - Applied discounts/free shipping confirmation
+ */
+.promo-message {
+    font-size: 0.85rem;
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--spacing-xs);
+}
+
+.promo-message.promo-info {
+    background-color: rgba(13, 202, 240, 0.1);
+    color: #055160;
+    border: 1px solid rgba(13, 202, 240, 0.3);
+}
+
+.promo-message.promo-success {
+    background-color: rgba(25, 135, 84, 0.1);
+    color: #0a5c31;
+    border: 1px solid rgba(25, 135, 84, 0.3);
+}
+
+/* 
+ * ============================================================
+ * FORM ENHANCEMENTS
+ * ============================================================
+ * Additional styling for the checkout form beyond Bootstrap's
+ * default validation styles.
+ */
+
+/* Disabled button styling */
+#place-order-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Address field transition for smooth show/hide */
+#address-container {
+    transition: all var(--transition-normal);
+    overflow: hidden;
+}
+
+/* Valid input highlight */
+.form-control:valid:not(:placeholder-shown),
+.form-select:valid {
+    border-color: var(--color-success);
+}
+
+/* 
+ * ============================================================
+ * RECEIPT MODAL STYLES
+ * ============================================================
+ * The receipt is designed to look professional both on screen
+ * and when printed. Uses a classic invoice layout.
+ */
+.receipt-header {
+    text-align: center;
+    border-bottom: 2px dashed var(--color-muted);
+    padding-bottom: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.receipt-header h4 {
+    margin-bottom: var(--spacing-xs);
+}
+
+.order-id {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    background-color: var(--color-light);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    display: inline-block;
+}
+
+.receipt-section {
+    margin-bottom: var(--spacing-md);
+}
+
+.receipt-section h6 {
+    color: var(--color-muted);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    margin-bottom: var(--spacing-sm);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: var(--spacing-xs);
+}
+
+.receipt-items {
+    font-size: 0.9rem;
+}
+
+.receipt-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-xs) 0;
+}
+
+.receipt-item:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.receipt-totals {
+    border-top: 2px solid var(--color-dark);
+    padding-top: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+}
+
+.receipt-total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-xs) 0;
+    font-size: 0.9rem;
+}
+
+.receipt-total-row.grand-total {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    border-top: 1px solid var(--color-muted);
+    margin-top: var(--spacing-sm);
+    padding-top: var(--spacing-sm);
+}
+
+.receipt-footer {
+    text-align: center;
+    border-top: 2px dashed var(--color-muted);
+    padding-top: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+/* 
+ * ============================================================
+ * ANIMATIONS
+ * ============================================================
+ * Subtle animations improve perceived performance and
+ * provide feedback for user actions.
+ */
+
+/* Cart item add animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.cart-item {
+    animation: slideIn 0.2s ease-out;
+}
+
+/* Badge pulse animation for cart updates */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.badge-pulse {
+    animation: pulse 0.3s ease-in-out;
+}
+
+/* Button click feedback */
+.btn-add-cart:active {
+    transform: scale(0.95);
+}
+
+/* 
+ * ============================================================
+ * PRINT MEDIA QUERIES
+ * ============================================================
+ * 
+ * WHY PRINT STYLES MATTER:
+ * A professional receipt should print cleanly. We:
+ * 1. Hide all non-essential UI (buttons, navigation)
+ * 2. Remove backgrounds and shadows (saves ink)
+ * 3. Ensure proper page breaks
+ * 4. Use black text for maximum readability
+ * 5. Set appropriate margins
+ * 
+ * TECHNICAL APPROACH:
+ * - We hide the entire page content except the modal
+ * - The modal content becomes the full page
+ * - All interactive elements are hidden
+ * - Colors are simplified for print
+ */
+@media print {
+    /* Hide everything by default */
+    body * {
+        visibility: hidden;
+    }
+    
+    /* Show only the receipt modal content */
+    #receipt-modal,
+    #receipt-modal * {
+        visibility: visible;
+    }
+    
+    /* Position the modal for print */
+    #receipt-modal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .modal-dialog {
+        max-width: 100%;
+        margin: 0;
+        padding: 20mm;
+    }
+    
+    .modal-content {
+        border: none;
+        box-shadow: none;
+    }
+    
+    /* Hide modal header and footer for print */
+    .modal-header,
+    .modal-footer,
+    .no-print {
+        display: none !important;
+    }
+    
+    /* Receipt body takes full page */
+    .modal-body {
+        padding: 0;
+    }
+    
+    /* Ensure black text for print */
+    .receipt-header,
+    .receipt-section,
+    .receipt-items,
+    .receipt-totals,
+    .receipt-footer {
+        color: black !important;
+    }
+    
+    /* Remove background colors */
+    .order-id {
+        background-color: transparent !important;
+        border: 1px solid black;
+    }
+    
+    .receipt-item:nth-child(even) {
+        background-color: transparent !important;
+    }
+    
+    /* Ensure proper page size */
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+    
+    /* Prevent orphaned content */
+    .receipt-section {
+        page-break-inside: avoid;
+    }
+}
+
+/* 
+ * ============================================================
+ * RESPONSIVE ADJUSTMENTS
+ * ============================================================
+ * Fine-tuning for different screen sizes beyond Bootstrap's
+ * default breakpoints.
+ */
+@media (max-width: 576px) {
+    /* Smaller product cards on mobile */
+    .product-card .card-body {
+        padding: 0.75rem;
+    }
+    
+    .product-icon {
+        font-size: 2rem;
+    }
+    
+    .product-card .product-price {
+        font-size: 1rem;
+    }
+    
+    /* Stack cart item controls on very small screens */
+    .cart-item {
+        flex-wrap: wrap;
+    }
+    
+    .cart-item-info {
+        flex-basis: 100%;
+        margin-bottom: var(--spacing-xs);
+    }
+}
+
+/* 
+ * ============================================================
+ * UTILITY CLASSES
+ * ============================================================
+ * Custom utility classes that complement Bootstrap's utilities.
+ */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.user-select-none {
+    user-select: none;
+}
+
+/* Hide elements visually but keep for screen readers */
+.visually-hidden-custom {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

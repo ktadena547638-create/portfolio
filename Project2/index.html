@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Store Checkout | School Supplies & More</title>
+    
+    <!-- 
+        ============================================================
+        BOOTSTRAP 5 CDN
+        ============================================================
+        We use Bootstrap 5 for its powerful grid system, pre-built
+        components (cards, modals, forms), and utility classes.
+        This allows us to focus on business logic rather than
+        reinventing responsive design patterns.
+    -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 
+        ============================================================
+        MAIN CONTAINER
+        ============================================================
+        Using Bootstrap's container-fluid with max-width constraint
+        provides edge-to-edge responsiveness while maintaining
+        readable line lengths on large screens.
+    -->
+    <div class="container py-4">
+        
+        <!-- Header -->
+        <header class="text-center mb-4">
+            <h1 class="display-5 fw-bold text-primary">
+                <i class="bi bi-shop"></i> Mini Store Checkout
+            </h1>
+            <p class="text-muted">School Supplies & Office Essentials</p>
+        </header>
+
+        <div class="row g-4">
+            
+            <!-- 
+                ============================================================
+                PRODUCTS SECTION (Left Column)
+                ============================================================
+                Displays all available products in a responsive grid.
+                Each product card has an "Add to Cart" button that triggers
+                our state management system.
+            -->
+            <section class="col-lg-7">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-grid-3x3-gap"></i> Products</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- 
+                            Product grid is dynamically populated by JavaScript.
+                            We use a data-driven approach: define products in JS,
+                            then render them here. This separation of concerns
+                            makes the code maintainable and testable.
+                        -->
+                        <div id="products-grid" class="row g-3">
+                            <!-- Products will be rendered here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 
+                ============================================================
+                CART & CHECKOUT SECTION (Right Column)
+                ============================================================
+                This section contains:
+                1. Shopping cart with real-time updates
+                2. Order summary with calculated totals
+                3. Checkout form with conditional validation
+            -->
+            <section class="col-lg-5">
+                
+                <!-- Shopping Cart -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-cart3"></i> Shopping Cart</h5>
+                        <span id="cart-badge" class="badge bg-light text-success">0 items</span>
+                    </div>
+                    <div class="card-body">
+                        <!-- 
+                            Cart items container. When empty, shows a friendly message.
+                            When items exist, displays them in a list format with
+                            quantity controls and remove buttons.
+                        -->
+                        <div id="cart-items">
+                            <p class="text-muted text-center py-4">
+                                <i class="bi bi-cart-x fs-1 d-block mb-2"></i>
+                                Your cart is empty
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="bi bi-calculator"></i> Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- 
+                            Order summary displays all financial calculations.
+                            Each line item is dynamically updated when cart changes.
+                            The mathematical order is critical:
+                            1. Subtotal = Σ(price × qty)
+                            2. Discount = 10% if subtotal ≥ ₱1,000
+                            3. Tax = 12% of (subtotal - discount)
+                            4. Shipping = ₱80 (free if subtotal ≥ ₱500)
+                            5. Total = subtotal - discount + tax + shipping
+                        -->
+                        <table class="table table-sm mb-0">
+                            <tbody>
+                                <tr>
+                                    <td>Subtotal:</td>
+                                    <td class="text-end" id="summary-subtotal">₱0.00</td>
+                                </tr>
+                                <tr id="discount-row" class="text-success" style="display: none;">
+                                    <td>Discount (10%):</td>
+                                    <td class="text-end" id="summary-discount">-₱0.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Tax (12%):</td>
+                                    <td class="text-end" id="summary-tax">₱0.00</td>
+                                </tr>
+                                <tr id="shipping-row">
+                                    <td>Shipping:</td>
+                                    <td class="text-end" id="summary-shipping">₱80.00</td>
+                                </tr>
+                                <tr class="fw-bold fs-5 border-top">
+                                    <td>Total:</td>
+                                    <td class="text-end text-primary" id="summary-total">₱0.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <!-- Promo Messages -->
+                        <div id="promo-messages" class="mt-3">
+                            <!-- Dynamic promo messages appear here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning">
+                        <h5 class="mb-0"><i class="bi bi-person-fill"></i> Checkout</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- 
+                            ============================================================
+                            CHECKOUT FORM
+                            ============================================================
+                            Uses Bootstrap's built-in validation system (needs-validation).
+                            
+                            Key Features:
+                            - All fields use Bootstrap validation classes
+                            - Address field is conditionally required (only for Delivery)
+                            - Form submission is prevented until validation passes
+                            - The 'novalidate' attribute disables browser default validation,
+                              allowing us full control over the validation UX.
+                        -->
+                        <form id="checkout-form" class="needs-validation" novalidate>
+                            
+                            <!-- Customer Name -->
+                            <div class="mb-3">
+                                <label for="customer-name" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="customer-name" placeholder="Juan Dela Cruz" required>
+                                <div class="invalid-feedback">Please enter your full name.</div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label for="customer-email" class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="customer-email" placeholder="juan@email.com" required>
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="mb-3">
+                                <label for="customer-phone" class="form-label">Phone <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" id="customer-phone" placeholder="09XX XXX XXXX" required>
+                                <div class="invalid-feedback">Please enter your phone number.</div>
+                            </div>
+
+                            <!-- 
+                                ============================================================
+                                ORDER TYPE SELECTION
+                                ============================================================
+                                This is the "intelligence" of the form. Selecting "Delivery"
+                                triggers JavaScript to:
+                                1. Show the address field
+                                2. Add 'required' attribute to address input
+                                3. Update validation state
+                                
+                                Selecting "Pickup" does the opposite, making address optional.
+                            -->
+                            <div class="mb-3">
+                                <label class="form-label">Order Type <span class="text-danger">*</span></label>
+                                <div class="d-flex gap-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="order-type" id="type-pickup" value="pickup" checked>
+                                        <label class="form-check-label" for="type-pickup">
+                                            <i class="bi bi-shop"></i> Pickup
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="order-type" id="type-delivery" value="delivery">
+                                        <label class="form-check-label" for="type-delivery">
+                                            <i class="bi bi-truck"></i> Delivery
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 
+                                ============================================================
+                                DYNAMIC ADDRESS FIELD
+                                ============================================================
+                                Hidden by default. Only appears when "Delivery" is selected.
+                                The 'required' attribute is dynamically added/removed by JS.
+                            -->
+                            <div id="address-container" class="mb-3" style="display: none;">
+                                <label for="customer-address" class="form-label">Delivery Address <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="customer-address" rows="2" placeholder="House #, Street, Barangay, City"></textarea>
+                                <div class="invalid-feedback">Please enter your delivery address.</div>
+                            </div>
+
+                            <!-- Payment Method -->
+                            <div class="mb-3">
+                                <label for="payment-method" class="form-label">Payment Method <span class="text-danger">*</span></label>
+                                <select class="form-select" id="payment-method" required>
+                                    <option value="">Select payment method...</option>
+                                    <option value="cod">Cash on Delivery / Pickup</option>
+                                    <option value="gcash">GCash</option>
+                                    <option value="bank">Bank Transfer</option>
+                                </select>
+                                <div class="invalid-feedback">Please select a payment method.</div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary w-100 btn-lg" id="place-order-btn" disabled>
+                                <i class="bi bi-bag-check"></i> Place Order
+                            </button>
+                            <small class="text-muted d-block text-center mt-2">Add items to cart to enable checkout</small>
+                            
+                        </form>
+                    </div>
+                </div>
+                
+            </section>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center text-muted mt-4 py-3 border-top">
+            <small>&copy; 2026 Mini Store Checkout System | Built with Bootstrap 5 & Vanilla JS</small>
+        </footer>
+    </div>
+
+    <!-- 
+        ============================================================
+        RECEIPT MODAL
+        ============================================================
+        Bootstrap Modal component for displaying the order receipt.
+        The modal content is dynamically populated after successful checkout.
+        
+        Key Features:
+        - Unique Order ID generation (ORD-2026-XXXX)
+        - Complete order summary
+        - Print-friendly layout (see CSS print media queries)
+        - Close button returns user to main page
+    -->
+    <div class="modal fade" id="receipt-modal" tabindex="-1" aria-labelledby="receipt-modal-label" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="receipt-modal-label">
+                        <i class="bi bi-check-circle"></i> Order Confirmed!
+                    </h5>
+                </div>
+                <div class="modal-body" id="receipt-content">
+                    <!-- Receipt content is dynamically generated by JavaScript -->
+                </div>
+                <div class="modal-footer no-print">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="close-receipt-btn">
+                        <i class="bi bi-x-lg"></i> Close
+                    </button>
+                    <button type="button" class="btn btn-primary" id="print-receipt-btn">
+                        <i class="bi bi-printer"></i> Print Receipt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JavaScript Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
