@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<!-- 
+    DOCTYPE: Tells the browser this is an HTML5 document.
+    Without this, browsers may render the page in "quirks mode" (unpredictable behavior).
+-->
+<html lang="en">
+<!-- 
+    <html>: The root element that contains ALL other elements.
+    lang="en": Declares the page language as English.
+    PURPOSE: Screen readers use this to pronounce text correctly.
+             Search engines use this to serve your page to English-speaking users.
+-->
+
+<head>
+    <!-- 
+        <head>: Contains metadata (information ABOUT the page).
+        Nothing inside <head> is visible on the page itself.
+        It tells browsers and search engines how to process the page.
+    -->
+
+    <meta charset="UTF-8">
+    <!-- 
+        charset="UTF-8": Defines the character encoding.
+        UTF-8 supports all international characters (é, ñ, 中文, etc.).
+        Without this, special characters may display as garbled symbols.
+    -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+        viewport: Controls how the page displays on mobile devices.
+        width=device-width: Page width matches the device's screen width.
+        initial-scale=1.0: No zoom on page load (100% scale).
+        WITHOUT THIS: Mobile browsers render desktop-sized pages and shrink them.
+    -->
+
+    <title>Kenny | Web Developer Portfolio</title>
+    <!-- 
+        <title>: Text displayed in the browser tab.
+        Also used by search engines as the clickable headline in results.
+        FORMAT: [Name] | [What You Do] — clear and professional.
+    -->
+
+    <meta name="description" content="Web developer portfolio showcasing projects, skills, and experience. Based in Davao City, Philippines.">
+    <!-- 
+        meta description: A 150-160 character summary of your page.
+        Search engines display this as the preview text under your link.
+        IMPACT: A good description increases click-through rates from search results.
+    -->
+
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- 
+        <link>: Connects an external resource to this HTML document.
+        rel="stylesheet": Specifies the linked file contains CSS styles.
+        href="css/styles.css": The file path (relative to index.html).
+        
+        HOW IT WORKS: Browser downloads styles.css and applies rules to matching elements.
+    -->
+</head>
+
+<body>
+    <!-- 
+        <body>: Contains ALL visible content on the page.
+        Everything users see and interact with goes inside <body>.
+    -->
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         HEADER: Site-wide navigation bar
+         ═══════════════════════════════════════════════════════════════════ -->
+    <header class="site-header">
+        <!-- 
+            <header>: A semantic container for introductory content.
+            Typically contains navigation, logo, or site title.
+            class="site-header": A CSS hook to style this specific header.
+        -->
+
+        <div class="nav-container">
+            <!-- 
+                This <div> groups the logo and nav together.
+                We use Flexbox on this container to position them side-by-side.
+            -->
+
+            <a href="#hero" class="logo">Kenny</a>
+            <!-- 
+                Logo/Name as a link: Clicking it scrolls to the top (hero section).
+                class="logo": CSS hook for logo-specific styling.
+            -->
+
+            <nav class="main-nav">
+                <!-- 
+                    <nav>: Semantic element for navigation links.
+                    Screen readers announce "navigation" so users can skip to it or past it.
+                -->
+
+                <ul class="nav-list">
+                    <!-- 
+                        <ul>: Unordered list — a collection of items with no sequence.
+                        Navigation IS a list of destinations, so <ul> is semantically correct.
+                    -->
+
+                    <li><a href="#hero">Home</a></li>
+                    <!-- 
+                        <li>: List item — one entry in the list.
+                        <a href="#hero">: Anchor tag that links to the element with id="hero".
+                        The "#" symbol indicates an internal page link (not a new page).
+                    -->
+
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <!-- Mobile menu button (hidden on desktop, shown on mobile) -->
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <!-- 
+                        aria-label: Provides accessible text for screen readers.
+                        Since the button has no visible text, this tells assistive tech what it does.
+                    -->
+                    <span class="hamburger"></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         MAIN: Primary content container
+         ═══════════════════════════════════════════════════════════════════ -->
+    <main>
+        <!-- 
+            <main>: Contains the primary content of the page.
+            There should be only ONE <main> per page.
+            Screen readers can jump directly to <main>, skipping navigation.
+        -->
+
+        <!-- ─────────────────────────────────────────────────────────────────
+             HERO SECTION: First impression / Landing view
+             ───────────────────────────────────────────────────────────────── -->
+        <section id="hero" class="hero-section">
+            <!-- 
+                <section>: A thematic grouping of content with a heading.
+                id="hero": Unique identifier — nav links use this to scroll here.
+                class="hero-section": CSS hook for styling.
+            -->
+
+            <div class="hero-content">
+                <!-- Container for centering and controlling max-width -->
+
+                <h1 class="hero-title">Kenny</h1>
+                <!-- 
+                    <h1>: The most important heading on the page.
+                    RULE: Only ONE <h1> per page — it defines the page's main topic.
+                    Search engines give <h1> significant weight for SEO.
+                -->
+
+                <p class="hero-tagline">Aspiring Web Developer | Building Digital Experiences</p>
+                <!-- 
+                    <p>: Paragraph element for text content.
+                    class="hero-tagline": Distinguishes this from regular paragraphs.
+                -->
+
+                <p class="hero-description">
+                    A disciplined and resilient developer based in Davao City, 
+                    passionate about creating clean, functional web solutions.
+                </p>
+
+                <div class="hero-buttons">
+                    <!-- Container for multiple buttons (Flexbox alignment) -->
+
+                    <a href="#projects" class="cta-button primary">View My Work</a>
+                    <!-- 
+                        <a> styled as a button: For navigation, we use <a>, not <button>.
+                        class="cta-button primary": Two classes — base style + variant.
+                    -->
+
+                    <a href="#contact" class="cta-button secondary">Get In Touch</a>
+                    <!-- Secondary button with different styling -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────────────────────────────
+             ABOUT SECTION: Personal introduction
+             ───────────────────────────────────────────────────────────────── -->
+        <section id="about" class="about-section">
+            <div class="section-container">
+                <!-- Container for consistent padding and max-width -->
+
+                <h2 class="section-title">About Me</h2>
+                <!-- 
+                    <h2>: Second-level heading — main heading within a section.
+                    Heading hierarchy: h1 > h2 > h3 > h4 > h5 > h6
+                    Never skip levels (e.g., don't go from h1 to h3).
+                -->
+
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>
+                            I am a college student based in Davao City with a passion for web development. 
+                            My approach is defined by discipline, resilience, and a drive to continuously improve.
+                        </p>
+                        <p>
+                            I focus on building clean, responsive websites using modern technologies. 
+                            Every project is an opportunity to learn and grow as a developer.
+                        </p>
+
+                        <div class="skills-container">
+                            <h3>Technical Skills</h3>
+                            <!-- <h3>: Third-level heading, subordinate to the section's <h2> -->
+
+                            <ul class="skills-list">
+                                <li>HTML5 & Semantic Markup</li>
+                                <li>CSS3 & Flexbox Layout</li>
+                                <li>Responsive Web Design</li>
+                                <li>JavaScript Fundamentals</li>
+                                <li>Version Control (Git)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────────────────────────────
+             PROJECTS SECTION: Portfolio work showcase
+             ───────────────────────────────────────────────────────────────── -->
+        <section id="projects" class="projects-section">
+            <div class="section-container">
+                <h2 class="section-title">Projects</h2>
+
+                <div class="projects-grid">
+                    <!-- 
+                        Grid container: Holds multiple project cards.
+                        CSS Grid or Flexbox will arrange them in a responsive layout.
+                    -->
+
+                    <!-- Project Card 1 -->
+                    <article class="project-card">
+                        <!-- 
+                            <article>: A self-contained piece of content.
+                            Each project is independent and could stand alone.
+                        -->
+
+                        <div class="project-image">
+                            <div class="project-placeholder">Project 1</div>
+                            <!-- Placeholder — replace with actual <img> when you have images -->
+                        </div>
+
+                        <div class="project-info">
+                            <h3 class="project-title">Portfolio Website</h3>
+                            <p class="project-description">
+                                A responsive personal portfolio built with HTML, CSS, and JavaScript. 
+                                Features semantic markup and modern layout techniques.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">Responsive</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 2 -->
+                    <article class="project-card">
+                        <div class="project-image">
+                            <div class="project-placeholder">Project 2</div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Coming Soon</h3>
+                            <p class="project-description">
+                                Future project placeholder. More work will be added as I develop new skills.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">In Progress</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 3 -->
+                    <article class="project-card">
+                        <div class="project-image">
+                            <div class="project-placeholder">Project 3</div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Coming Soon</h3>
+                            <p class="project-description">
+                                Future project placeholder. More work will be added as I develop new skills.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">In Progress</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────────────────────────────
+             CONTACT SECTION: Contact form and information
+             ───────────────────────────────────────────────────────────────── -->
+        <section id="contact" class="contact-section">
+            <div class="section-container">
+                <h2 class="section-title">Get In Touch</h2>
+
+                <div class="contact-content">
+                    <p class="contact-intro">
+                        Interested in working together or have a question? 
+                        Feel free to reach out using the form below.
+                    </p>
+
+                    <form class="contact-form" action="#" method="POST">
+                        <!-- 
+                            <form>: Container for user input elements.
+                            action="#": Where to send data (# = same page, for now placeholder).
+                            method="POST": HTTP method — POST is for submitting data.
+                        -->
+
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <!-- 
+                                <label>: Text label for an input field.
+                                for="name": Links to the input with id="name".
+                                ACCESSIBILITY: Clicking the label focuses the input.
+                            -->
+
+                            <input type="text" id="name" name="name" required placeholder="Your Name">
+                            <!-- 
+                                <input>: Form input field.
+                                type="text": Single-line text input.
+                                id="name": Unique identifier (matches label's "for").
+                                name="name": Key used when form data is submitted.
+                                required: Browser won't submit form if this is empty.
+                                placeholder: Hint text shown when field is empty.
+                            -->
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                            <!-- 
+                                type="email": Browser validates that input looks like an email.
+                                Also shows email-optimized keyboard on mobile.
+                            -->
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Your message..."></textarea>
+                            <!-- 
+                                <textarea>: Multi-line text input (vs single-line <input>).
+                                rows="5": Initial visible height (5 lines).
+                            -->
+                        </div>
+
+                        <button type="submit" class="submit-button">Send Message</button>
+                        <!-- 
+                            <button type="submit">: Submits the form when clicked.
+                            We use <button> here (not <a>) because it PERFORMS AN ACTION.
+                        -->
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         FOOTER: Page closing content
+         ═══════════════════════════════════════════════════════════════════ -->
+    <footer class="site-footer">
+        <!-- 
+            <footer>: Contains meta-information about the page.
+            Typically: copyright, links, social media.
+            Screen readers announce "footer" so users know they've reached the end.
+        -->
+
+        <div class="footer-container">
+            <p class="copyright">&copy; 2026 Kenny. All rights reserved.</p>
+            <!-- 
+                &copy;: HTML entity for the © copyright symbol.
+                HTML entities render special characters that have meaning in HTML.
+            -->
+
+            <div class="social-links">
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <!-- 
+                    target="_blank": Opens link in a new tab.
+                    rel="noopener noreferrer": Security measure — prevents the new page 
+                    from accessing window.opener (potential security vulnerability).
+                -->
+
+                <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <!-- 
+        <script>: Loads JavaScript file.
+        Placed at END of <body> so HTML loads first.
+        If placed in <head>, JS might try to access elements that don't exist yet.
+    -->
+</body>
+</html>

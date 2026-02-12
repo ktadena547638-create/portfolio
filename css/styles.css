@@ -1,0 +1,1010 @@
+/* 
+╔══════════════════════════════════════════════════════════════════════════╗
+║  CSS ARCHITECTURE OVERVIEW                                               ║
+║                                                                          ║
+║  This stylesheet is organized in the following order:                    ║
+║  1. CSS Custom Properties (Variables)                                    ║
+║  2. CSS Reset (Normalize browser defaults)                               ║
+║  3. Base Typography                                                      ║
+║  4. Layout Components (Header, Sections, Footer)                         ║
+║  5. UI Components (Buttons, Cards, Forms)                                ║
+║  6. Utility Classes                                                      ║
+║  7. Responsive Breakpoints (Mobile styles)                               ║
+║                                                                          ║
+║  WHY THIS ORDER?                                                         ║
+║  CSS "cascades" — later rules override earlier ones.                     ║
+║  We go from general (reset) to specific (components) to overrides.       ║
+╚══════════════════════════════════════════════════════════════════════════╝
+*/
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   1. CSS CUSTOM PROPERTIES (Variables)
+   ═══════════════════════════════════════════════════════════════════════════
+   
+   WHAT: Variables store reusable values (colors, sizes, etc.)
+   WHY: Change one value, update everywhere it's used.
+   SYNTAX: --variable-name: value;
+   USAGE: var(--variable-name)
+*/
+
+:root {
+    /* 
+    :root targets the <html> element.
+    Variables defined here are accessible throughout the entire stylesheet.
+    */
+
+    /* ─── Color Palette ─── */
+    --color-background: #0a0a0a;      /* Near-black: Main page background */
+    --color-surface: #141414;          /* Slightly lighter: Card backgrounds */
+    --color-surface-hover: #1a1a1a;    /* Hover state for surfaces */
+    
+    --color-text-primary: #f5f5f5;     /* Off-white: Main readable text */
+    --color-text-secondary: #a0a0a0;   /* Gray: Less important text */
+    --color-text-muted: #666666;       /* Darker gray: Subtle text */
+    
+    --color-accent: #4dabf7;           /* Blue: Primary accent color */
+    --color-accent-hover: #339af0;     /* Darker blue: Hover state */
+    --color-accent-subtle: rgba(77, 171, 247, 0.1);  /* Transparent blue: Backgrounds */
+
+    /* ─── Typography ─── */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-size-base: 16px;            /* Browser default; basis for rem units */
+    --line-height: 1.6;                /* 1.6x font size — optimal readability */
+
+    /* ─── Spacing Scale ─── */
+    /* Using rem: 1rem = 16px (default). Scales with user's font settings. */
+    --spacing-xs: 0.5rem;              /* 8px */
+    --spacing-sm: 1rem;                /* 16px */
+    --spacing-md: 2rem;                /* 32px */
+    --spacing-lg: 4rem;                /* 64px */
+    --spacing-xl: 6rem;                /* 96px */
+
+    /* ─── Layout ─── */
+    --max-width: 1200px;               /* Maximum content width */
+    --header-height: 70px;             /* Fixed header height */
+    --border-radius: 8px;              /* Consistent rounded corners */
+
+    /* ─── Transitions ─── */
+    --transition-fast: 0.2s ease;      /* Quick state changes */
+    --transition-base: 0.3s ease;      /* Standard animations */
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   2. CSS RESET
+   ═══════════════════════════════════════════════════════════════════════════
+   
+   WHAT: Removes inconsistent default styles across different browsers.
+   WHY: Chrome, Firefox, Safari have different defaults. Reset creates consistency.
+*/
+
+*,
+*::before,
+*::after {
+    /*
+    * = All elements
+    *::before, *::after = All pseudo-elements
+    */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /*
+    box-sizing: border-box
+    DEFAULT behavior: padding ADDS to element width.
+      → 100px width + 20px padding = 120px total
+    
+    BORDER-BOX: padding is INCLUDED in width.
+      → 100px width + 20px padding = 100px total (content shrinks to 60px)
+    
+    This makes sizing more predictable.
+    */
+}
+
+html {
+    font-size: var(--font-size-base);
+    scroll-behavior: smooth;
+    /*
+    scroll-behavior: smooth
+    When clicking anchor links (#about), page scrolls smoothly instead of jumping.
+    The browser interpolates the scroll position over ~300ms.
+    */
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    
+    /* Prevent horizontal scrollbar from content overflow */
+    overflow-x: hidden;
+    
+    /* Improve text rendering on macOS/iOS */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove default list styling */
+ul, ol {
+    list-style: none;
+    /* 
+    Removes bullet points/numbers.
+    We'll add them back manually where needed.
+    */
+}
+
+/* Make images responsive by default */
+img {
+    max-width: 100%;
+    /* Image will never exceed its container width */
+    
+    height: auto;
+    /* Height scales proportionally to maintain aspect ratio */
+    
+    display: block;
+    /* Removes small gap below images (inline elements have baseline gap) */
+}
+
+/* Remove default link styling */
+a {
+    text-decoration: none;
+    /* Removes underline */
+    
+    color: inherit;
+    /* Inherits color from parent element instead of browser's blue */
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   3. BASE TYPOGRAPHY
+   ═══════════════════════════════════════════════════════════════════════════
+*/
+
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    /* Tighter line-height for headings — they need less vertical space */
+    
+    font-weight: 700;
+    /* 700 = Bold. Scale: 100 (Thin) to 900 (Black) */
+}
+
+h1 {
+    font-size: 3.5rem;
+    /* 3.5 × 16px = 56px */
+    
+    letter-spacing: -0.02em;
+    /* 
+    Negative letter-spacing: Letters slightly closer together.
+    Large text looks better with tighter spacing.
+    em = relative to font-size of this element.
+    */
+}
+
+h2 {
+    font-size: 2.5rem;                /* 40px */
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: 1.5rem;                /* 24px */
+}
+
+p {
+    margin-bottom: var(--spacing-sm);
+    /* Paragraphs have space below them for readability */
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    
+    /* Decorative underline effect */
+    position: relative;
+    /* 
+    position: relative allows us to position child pseudo-elements 
+    relative to this element.
+    */
+}
+
+.section-title::after {
+    /*
+    ::after creates a pseudo-element as the LAST child of .section-title.
+    We use it to create a decorative line under the heading.
+    */
+    content: '';
+    /* Required — without content, pseudo-element doesn't render */
+    
+    position: absolute;
+    /*
+    position: absolute removes element from normal flow.
+    It's positioned relative to nearest positioned ancestor (the h2).
+    */
+    
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    /*
+    Centering technique:
+    left: 50% moves left edge to center.
+    translateX(-50%) shifts it back by half its own width.
+    Result: Element is perfectly centered.
+    */
+    
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-accent);
+    border-radius: 2px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   4. LAYOUT COMPONENTS
+   ═══════════════════════════════════════════════════════════════════════════
+*/
+
+/* ─── Reusable Container ─── */
+.section-container {
+    max-width: var(--max-width);
+    /*
+    Content won't exceed 1200px width.
+    On larger screens, content stays readable with whitespace on sides.
+    */
+    
+    margin: 0 auto;
+    /*
+    margin: [vertical] [horizontal]
+    0 auto = no top/bottom margin, auto left/right margin.
+    auto on left AND right = centers the element horizontally.
+    */
+    
+    padding: 0 var(--spacing-md);
+    /* Horizontal padding prevents content touching screen edges on mobile */
+}
+
+
+/* ─── HEADER ─── */
+.site-header {
+    position: fixed;
+    /*
+    position: fixed removes element from document flow.
+    It's positioned relative to the VIEWPORT (browser window).
+    It stays in place when scrolling.
+    */
+    
+    top: 0;
+    left: 0;
+    right: 0;
+    /* Stretches across the full viewport width */
+    
+    height: var(--header-height);
+    
+    background-color: rgba(10, 10, 10, 0.95);
+    /*
+    rgba(r, g, b, alpha)
+    alpha = opacity (0-1). 0.95 = 95% opaque, slightly see-through.
+    Creates a frosted glass effect when content scrolls beneath.
+    */
+    
+    backdrop-filter: blur(10px);
+    /*
+    Blurs content visible behind this element.
+    Combined with semi-transparent background = frosted glass.
+    Note: Not supported in all browsers, but degrades gracefully.
+    */
+    
+    z-index: 1000;
+    /*
+    z-index controls stacking order.
+    Higher values appear in front of lower values.
+    1000 ensures header is above all other content.
+    */
+    
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    /* Subtle bottom border for visual separation */
+}
+
+.nav-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    height: 100%;
+    
+    display: flex;
+    /*
+    display: flex enables Flexbox layout.
+    Children become flex items arranged in a row by default.
+    */
+    
+    justify-content: space-between;
+    /*
+    justify-content distributes items along the MAIN axis (horizontal for row).
+    space-between: First item at start, last at end, equal space between.
+    → Logo on left, nav on right.
+    */
+    
+    align-items: center;
+    /*
+    align-items positions items along the CROSS axis (vertical for row).
+    center: Items are vertically centered in the container.
+    */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    transition: color var(--transition-base);
+}
+
+.logo:hover {
+    color: var(--color-accent);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-list {
+    display: flex;
+    gap: var(--spacing-md);
+    /*
+    gap: Space BETWEEN flex items (not around them).
+    Cleaner than margin — no need to remove margin from first/last child.
+    */
+}
+
+.nav-list a {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    /*
+    text-transform: uppercase converts text to ALL CAPS.
+    The actual HTML stays lowercase — this is purely visual.
+    */
+    
+    letter-spacing: 0.05em;
+    /* Uppercase text is more readable with extra letter spacing */
+    
+    padding: var(--spacing-xs) 0;
+    transition: color var(--transition-base);
+    
+    position: relative;
+    /* For the animated underline pseudo-element */
+}
+
+.nav-list a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    /* Starts at 0 width — invisible */
+    
+    height: 2px;
+    background-color: var(--color-accent);
+    transition: width var(--transition-base);
+}
+
+.nav-list a:hover {
+    color: var(--color-text-primary);
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+    /* On hover, underline expands to full width */
+}
+
+/* Mobile menu button — hidden on desktop */
+.mobile-menu-btn {
+    display: none;
+    /* 
+    Hidden by default (desktop).
+    We'll show it in the responsive section for mobile.
+    */
+    
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-xs);
+}
+
+.hamburger {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-text-primary);
+    position: relative;
+    /* 
+    Using ::before and ::after, we create two more lines 
+    to form the hamburger icon (≡).
+    */
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-text-primary);
+    left: 0;
+}
+
+.hamburger::before {
+    top: -8px;
+}
+
+.hamburger::after {
+    bottom: -8px;
+}
+
+
+/* ─── HERO SECTION ─── */
+.hero-section {
+    min-height: 100vh;
+    /*
+    vh = viewport height units.
+    100vh = 100% of the browser window height.
+    Ensures hero fills the entire screen on initial load.
+    */
+    
+    display: flex;
+    flex-direction: column;
+    /*
+    flex-direction: column changes main axis to vertical.
+    Items stack top-to-bottom instead of left-to-right.
+    */
+    
+    justify-content: center;
+    /* Centers content vertically (main axis is now vertical) */
+    
+    align-items: center;
+    /* Centers content horizontally (cross axis is now horizontal) */
+    
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    padding-top: calc(var(--header-height) + var(--spacing-lg));
+    /*
+    calc() performs calculations with mixed units.
+    We add extra top padding to account for the fixed header.
+    */
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-title {
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-sm);
+    
+    /* Optional: Add gradient text effect */
+    background: linear-gradient(135deg, var(--color-text-primary) 0%, var(--color-accent) 100%);
+    /*
+    linear-gradient creates a gradual color transition.
+    135deg = angle (diagonal from top-left to bottom-right).
+    */
+    
+    -webkit-background-clip: text;
+    background-clip: text;
+    /*
+    background-clip: text makes the background only show through the text.
+    Combined with transparent color, text takes on the gradient.
+    */
+    
+    -webkit-text-fill-color: transparent;
+    /* Required for webkit browsers (Chrome, Safari) */
+}
+
+.hero-tagline {
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    margin: 0 auto var(--spacing-md);
+    /*
+    margin: 0 auto centers horizontally.
+    var(--spacing-md) at the end is bottom margin.
+    Shorthand: margin: top right bottom left (clockwise)
+    */
+}
+
+.hero-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+    /*
+    flex-wrap: wrap allows items to wrap to next line if needed.
+    Important for mobile — buttons stack vertically if space is tight.
+    */
+}
+
+
+/* ─── ABOUT SECTION ─── */
+.about-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-surface);
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-text p {
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+}
+
+.skills-container {
+    margin-top: var(--spacing-md);
+}
+
+.skills-container h3 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-primary);
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.skills-list li {
+    background-color: var(--color-accent-subtle);
+    color: var(--color-accent);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+    border: 1px solid rgba(77, 171, 247, 0.3);
+}
+
+
+/* ─── PROJECTS SECTION ─── */
+.projects-section {
+    padding: var(--spacing-xl) 0;
+}
+
+.projects-grid {
+    display: grid;
+    /*
+    display: grid enables CSS Grid layout.
+    Grid is ideal for 2D layouts (rows AND columns).
+    Flexbox is better for 1D layouts (row OR column).
+    */
+    
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /*
+    repeat(): Creates multiple columns.
+    auto-fit: Creates as many columns as will fit.
+    minmax(300px, 1fr): Each column is minimum 300px, maximum equal share (1fr).
+    
+    RESULT: Responsive grid that auto-adjusts column count based on space.
+    */
+    
+    gap: var(--spacing-md);
+}
+
+.project-card {
+    background-color: var(--color-surface);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    /*
+    overflow: hidden clips content that exceeds the container.
+    Ensures border-radius clips the image inside.
+    */
+    
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    /*
+    Multiple transitions separated by commas.
+    */
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    /* Moves card up 5px on hover — "lift" effect */
+    
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    /*
+    box-shadow: offset-x offset-y blur spread color
+    Creates a shadow for depth/elevation effect.
+    */
+}
+
+.project-image {
+    aspect-ratio: 16 / 9;
+    /*
+    aspect-ratio maintains proportions regardless of content.
+    16/9 is standard video/display ratio.
+    */
+    
+    background-color: var(--color-background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-placeholder {
+    color: var(--color-text-muted);
+    font-size: 1.25rem;
+}
+
+.project-info {
+    padding: var(--spacing-md);
+}
+
+.project-title {
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-primary);
+}
+
+.project-description {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.tag {
+    background-color: var(--color-accent-subtle);
+    color: var(--color-accent);
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    /* Large border-radius on a small element = pill shape */
+    
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+
+/* ─── CONTACT SECTION ─── */
+.contact-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-surface);
+}
+
+.contact-content {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact-intro {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-md);
+    font-size: 1.1rem;
+}
+
+.contact-form {
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: var(--spacing-sm);
+}
+
+.form-group label {
+    display: block;
+    /* 
+    display: block makes label take full width.
+    Causes input to appear below the label, not beside it.
+    */
+    
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-primary);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: var(--spacing-sm);
+    
+    background-color: var(--color-background);
+    border: 1px solid var(--color-text-muted);
+    border-radius: var(--border-radius);
+    
+    color: var(--color-text-primary);
+    font-family: inherit;
+    /* 
+    inherit uses the same font as the parent.
+    Form elements don't inherit font by default.
+    */
+    
+    font-size: 1rem;
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    /* Removes default browser focus outline */
+    
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-subtle);
+    /*
+    Creates a colored ring around the input on focus.
+    Better visual feedback than default outline.
+    */
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--color-text-muted);
+    /*
+    ::placeholder styles the hint text shown when input is empty.
+    */
+}
+
+.form-group textarea {
+    resize: vertical;
+    /*
+    resize: vertical allows user to resize height only, not width.
+    Prevents layout breaking from horizontal resize.
+    */
+    
+    min-height: 120px;
+}
+
+
+/* ─── FOOTER ─── */
+.site-footer {
+    padding: var(--spacing-md) 0;
+    background-color: var(--color-background);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.copyright {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.social-links {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.social-links a {
+    color: var(--color-text-secondary);
+    transition: color var(--transition-base);
+}
+
+.social-links a:hover {
+    color: var(--color-accent);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   5. UI COMPONENTS
+   ═══════════════════════════════════════════════════════════════════════════
+*/
+
+/* ─── Buttons ─── */
+.cta-button {
+    display: inline-block;
+    /*
+    inline-block: Flows inline with text BUT accepts width/height/padding.
+    Regular <a> is inline — can't have vertical padding.
+    */
+    
+    padding: var(--spacing-sm) var(--spacing-md);
+    
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    
+    border-radius: var(--border-radius);
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.cta-button.primary {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+}
+
+.cta-button.primary:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(77, 171, 247, 0.3);
+}
+
+.cta-button.secondary {
+    background-color: transparent;
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-text-primary);
+}
+
+.cta-button.secondary:hover {
+    background-color: var(--color-text-primary);
+    color: var(--color-background);
+}
+
+.submit-button {
+    display: block;
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin-top: var(--spacing-sm);
+    
+    background-color: var(--color-accent);
+    color: var(--color-background);
+    border: none;
+    border-radius: var(--border-radius);
+    
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-base);
+}
+
+.submit-button:hover {
+    background-color: var(--color-accent-hover);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   6. RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════════════════
+   
+   WHAT: Media queries apply styles only when conditions are met.
+   WHY: Different screen sizes need different layouts.
+   
+   MOBILE-FIRST APPROACH:
+   Base styles are for mobile. We ADD styles for larger screens.
+   
+   DESKTOP-FIRST APPROACH (what we're using):
+   Base styles are for desktop. We OVERRIDE for smaller screens.
+*/
+
+/* Tablet and below (max-width: 768px) */
+@media (max-width: 768px) {
+    /*
+    @media: Declares a media query.
+    max-width: 768px: Styles apply when viewport is 768px or narrower.
+    
+    768px is a common breakpoint — most tablets in portrait mode.
+    */
+    
+    /* Reduce heading sizes for smaller screens */
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    /* Reduce section padding */
+    .hero-section {
+        padding: var(--spacing-lg) var(--spacing-sm);
+        padding-top: calc(var(--header-height) + var(--spacing-md));
+    }
+    
+    .hero-tagline {
+        font-size: 1.2rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+    }
+    
+    /* Stack hero buttons vertically */
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-button {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+    }
+    
+    /* Hide desktop nav, show mobile menu button */
+    .nav-list {
+        display: none;
+        /*
+        Hidden on mobile by default.
+        JavaScript would toggle a class to show it as a dropdown.
+        */
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+        /* Show the hamburger menu button on mobile */
+    }
+    
+    /* Adjust footer for mobile */
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Mobile phones (max-width: 480px) */
+@media (max-width: 480px) {
+    /*
+    Second breakpoint for smaller phones.
+    */
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .section-container {
+        padding: 0 var(--spacing-sm);
+    }
+    
+    .about-section,
+    .projects-section,
+    .contact-section {
+        padding: var(--spacing-lg) 0;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   7. ACCESSIBILITY IMPROVEMENTS
+   ═══════════════════════════════════════════════════════════════════════════
+*/
+
+/* Focus styles for keyboard navigation */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    /*
+    :focus-visible applies only when focus is from keyboard navigation,
+    not from mouse clicks. Better UX than regular :focus.
+    */
+    
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    /*
+    Some users have vestibular disorders — motion causes discomfort.
+    This media query detects their OS preference for reduced motion.
+    */
+    
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
