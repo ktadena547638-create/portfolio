@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSummit 2025</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary py-2">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">TechSummit 2025</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Speakers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Schedule</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blue stripe -->
+    <div class="bg-primary py-2"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center py-5 bg-light">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Join the Revolution</h1>
+            <p class="lead text-muted mb-4">The biggest HTML & CSS conference of the year.</p>
+            <a href="#billing" class="btn btn-primary btn-lg px-4">Reserve Your Seat</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container my-5" id="billing">
+        <div class="row">
+            <!-- Billing Form -->
+            <div class="col-lg-8 col-md-7">
+                <h4 class="fw-bold mb-4">Billing Address</h4>
+                <form>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="firstName" class="form-label">First name</label>
+                            <input type="text" class="form-control" id="firstName">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="lastName" class="form-label">Last name</label>
+                            <input type="text" class="form-control" id="lastName">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="you@example.com">
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="country" class="form-label">Country</label>
+                            <select class="form-select" id="country">
+                                <option selected>Choose...</option>
+                                <option value="us">United States</option>
+                                <option value="ca">Canada</option>
+                                <option value="uk">United Kingdom</option>
+                                <option value="au">Australia</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="zip" class="form-label">Zip</label>
+                            <input type="text" class="form-control" id="zip">
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="form-check mb-2">
+                        <input type="checkbox" class="form-check-input" id="sameAddress">
+                        <label class="form-check-label" for="sameAddress">Shipping address is the same as my billing address</label>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input type="checkbox" class="form-check-input" id="saveInfo">
+                        <label class="form-check-label" for="saveInfo">Save this information for next time</label>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg w-100" type="submit">Continue to checkout</button>
+                </form>
+            </div>
+
+            <!-- Event Perks Sidebar -->
+            <div class="col-lg-4 col-md-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="text-primary fw-bold mb-0">Event Perks</h5>
+                    <span class="badge bg-primary rounded-pill">3</span>
+                </div>
+                <ul class="list-group">
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="fw-bold">Workshops</div>
+                            <small class="text-muted">Hands-on Bootstrap training</small>
+                        </div>
+                        <span class="text-muted">$0</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="fw-bold">Free Lunch</div>
+                            <small class="text-muted">Gourmet catering</small>
+                        </div>
+                        <span class="text-muted">$0</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="text-success fw-bold">Early Bird Promo</div>
+                            <small class="text-muted">CODE: HTML5</small>
+                        </div>
+                        <span class="text-success">-$20</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Total (USD)</span>
+                        <strong>$150</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-muted">
+        <p class="mb-0">&copy; 2025 TechSummit</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
